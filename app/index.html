@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DealHound — Black Friday 2026 Deal Finder</title>
+<meta name="description" content="54 real Black Friday and Cyber Monday 2026 deals, price-checked on 27 Nov 2026 at Amazon, Best Buy, Walmart, Target and Dell — with an honest verdict on whether each one is really a deal.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="hero">
+  <div class="wrap">
+    <p class="eyebrow">Black Friday · Cyber Monday 2026</p>
+    <h1>DealHound</h1>
+    <p class="tagline">Real deals, checked by hand — and an honest verdict on every one.</p>
+    <p class="intro">54 Black Friday deals from 5 stores, each with its sale price, its usual price, when the price was checked, and a link to the product at its store. Prices verified <strong>27 Nov 2026, 11:45 PM WIB</strong>. We flag the routine sales too — a small cut is not a bargain.</p>
+    <div class="stats" id="stats" aria-label="Deal statistics"></div>
+    <div class="hero-actions">
+      <button type="button" data-verdict-filter="real">Show only REAL DEALS</button>
+      <button type="button" data-verdict-filter="all">Show all deals</button>
+    </div>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="picks" aria-label="Top real deals">
+    <h2>Top 5 real deals</h2>
+    <p class="section-note">The deepest genuine cuts on the list, ranked by discount.</p>
+    <div id="top-picks"></div>
+  </section>
+
+  <section id="deals" aria-label="All deals">
+    <h2>All deals</h2>
+    <form class="controls" id="controls" onsubmit="return false">
+      <label>Search
+        <input type="search" id="search" placeholder="Search a product, brand, or store…" autocomplete="off">
+      </label>
+      <label>Category
+        <select id="filter-category"></select>
+      </label>
+      <label>Store
+        <select id="filter-store"></select>
+      </label>
+      <label>Verdict
+        <select id="filter-verdict">
+          <option value="all">All verdicts</option>
+          <option value="real">REAL DEAL</option>
+          <option value="strong">Strong deal</option>
+          <option value="modest">Modest deal</option>
+          <option value="routine">Routine sale</option>
+        </select>
+      </label>
+      <label>Min. discount
+        <select id="filter-discount">
+          <option value="0">Any discount</option>
+          <option value="20">20% or more</option>
+          <option value="40">40% or more</option>
+          <option value="50">50% or more</option>
+        </select>
+      </label>
+      <label>Sort by
+        <select id="sort">
+          <option value="discount">Biggest discount</option>
+          <option value="saving">Biggest saving ($)</option>
+          <option value="priceLow">Lowest price</option>
+          <option value="priceHigh">Highest price</option>
+          <option value="name">Name A–Z</option>
+        </select>
+      </label>
+      <button type="button" id="reset-filters">Reset filters</button>
+    </form>
+    <p class="result-count" id="result-count" aria-live="polite"></p>
+    <div id="list-view">
+      <div class="grid" id="deal-list"></div>
+    </div>
+    <div id="deal-detail" hidden></div>
+  </section>
+
+  <section class="method" aria-label="How we check deals">
+    <h2>How we check a deal</h2>
+    <ol>
+      <li><strong>Find it live.</strong> Every deal was found in a Black Friday roundup or store announcement on 27 Nov 2026 that names the store and the price.</li>
+      <li><strong>Compare it.</strong> The sale price is weighed against the usual price the same source showed, and against the same product at other stores when we verified one.</li>
+      <li><strong>Verdict it honestly.</strong> 50% off or a documented new low is a REAL DEAL. 25–49% is Strong. 15–24% is Modest. Under 15% is a Routine sale — listed, not hyped.</li>
+      <li><strong>Timestamp it.</strong> Every card shows when its price was checked, so you know how fresh the number is.</li>
+    </ol>
+    <p id="checked-note"></p>
+    <p class="fine">Prices move during Black Friday and Cyber Monday — check the store page before you buy. DealHound is an independent finder; it is not affiliated with Amazon, Best Buy, Walmart, Target, Dell, or Samsung, and store names are used only to say where a deal was found.</p>
+  </section>
+</main>
+
+<footer class="wrap">
+  <p>DealHound · Black Friday 2026 · 54 deals · Prices checked 27 Nov 2026, 11:45 PM WIB · Cyber Monday ends 30 Nov 2026.</p>
+</footer>
+
+<script type="module" src="main.js"></script>
+</body>
+</html>
