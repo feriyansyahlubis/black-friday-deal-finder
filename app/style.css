@@ -98,6 +98,9 @@ button, .btn-store, .btn-detail {
 .usual { color: var(--muted); }
 .pct { background: var(--green-bg); color: var(--green); font-weight: 800; padding: 2px 8px; border-radius: 20px; }
 .card-save { margin: 0; color: var(--green); font-weight: 700; }
+.card-flag { margin: 0; font-size: 0.85rem; font-weight: 700; }
+.flag-cheaper { color: var(--orange); }
+.flag-lowest { color: var(--green); }
 .card-note { margin: 0; color: var(--muted); font-size: 0.92rem; flex: 1; }
 .card-checked { margin: 0; font-size: 0.8rem; color: var(--muted); }
 .card-actions { display: flex; gap: 10px; margin-top: 4px; }
@@ -123,6 +126,7 @@ button, .btn-store, .btn-detail {
 .detail table { width: 100%; border-collapse: collapse; }
 .detail th, .detail td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--line); }
 .row-here td { font-weight: 700; color: var(--accent); }
+.row-cheaper td { color: var(--green); font-weight: 700; }
 .detail-more { margin-top: 28px; }
 
 /* Method + footer */

@@ -16,6 +16,19 @@ export function verdictBadge(deal) {
   return `<span class="verdict verdict-${deal.verdict}" title="${esc(v.blurb)}">${v.label}</span>`;
 }
 
+// Cross-store price flag, computed from the verified alsoAt prices:
+// warn when another store sells the same product cheaper, or confirm this
+// listing is the cheapest verified price for the product.
+export function priceFlag(deal) {
+  if (!deal.alsoAt.length) return '';
+  const cheaper = deal.alsoAt.filter((a) => a.price < deal.sale).sort((a, b) => a.price - b.price);
+  if (cheaper.length) {
+    const c = cheaper[0];
+    return `<p class="card-flag flag-cheaper">Cheaper at ${esc(c.store)} — ${money(c.price)} (${money(deal.sale - c.price)} less)</p>`;
+  }
+  return `<p class="card-flag flag-lowest">Lowest verified price of the stores checked</p>`;
+}
+
 export function dealCard(deal) {
   const pct = discountPct(deal);
   const saved = savedAmount(deal);
@@ -31,6 +44,7 @@ export function dealCard(deal) {
       <span class="pct">−${pct}%</span>
     </div>
     <p class="card-save">You save ${money(saved)}</p>
+    ${priceFlag(deal)}
     <div class="card-verdict">${verdictBadge(deal)}</div>
     <p class="card-note">${esc(deal.note)}</p>
     <p class="card-checked">Price checked ${esc(deal.checked)}</p>
@@ -81,15 +95,23 @@ export function renderDetail(deal, into) {
   const pct = discountPct(deal);
   const saved = savedAmount(deal);
   const v = VERDICTS[deal.verdict];
+  const minPrice = Math.min(deal.sale, ...deal.alsoAt.map((a) => a.price));
   const compareRows = [
     { store: deal.store, price: deal.sale, here: true },
     ...deal.alsoAt.map((a) => ({ store: a.store, price: a.price, here: false })),
   ]
     .sort((a, b) => a.price - b.price)
-    .map(
-      (r) =>
-        `<tr${r.here ? ' class="row-here"' : ''}><td>${esc(r.store)}${r.here ? ' ★ this listing' : ''}</td><td>${money(r.price)}</td><td>${r.here ? '—' : money(r.price - deal.sale) + ' more'}</td></tr>`,
-    )
+    .map((r) => {
+      const cheapest = !r.here && r.price === minPrice && r.price < deal.sale;
+      const vs = r.here
+        ? '—'
+        : r.price < deal.sale
+          ? `${money(deal.sale - r.price)} less — cheaper there`
+          : r.price > deal.sale
+            ? `${money(r.price - deal.sale)} more`
+            : 'Same price';
+      return `<tr${r.here ? ' class="row-here"' : cheapest ? ' class="row-cheaper"' : ''}><td>${esc(r.store)}${r.here ? ' ★ this listing' : cheapest ? ' ★ cheapest' : ''}</td><td>${money(r.price)}</td><td>${vs}</td></tr>`;
+    })
     .join('');
   const compareBlock =
     deal.alsoAt.length > 0
